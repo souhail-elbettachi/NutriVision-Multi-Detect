@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+instance/
+*.pt
+data/train/
+data/val/
+data/test/
+runs/
+app/static/uploads/
