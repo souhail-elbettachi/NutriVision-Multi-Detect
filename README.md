@@ -1,14 +1,18 @@
 # NutriVision Pro
 
+[![tests](https://github.com/souhail-elbettachi/NutriVision-Multi-Detect/actions/workflows/tests.yml/badge.svg)](https://github.com/souhail-elbettachi/NutriVision-Multi-Detect/actions/workflows/tests.yml)
+
 Application Flask qui détecte les aliments d'un repas sur une photo (YOLOv8), estime les apports
 nutritionnels et affiche des alertes selon le profil de l'utilisateur.
 
 > **Projet académique.** Les valeurs et les alertes sont indicatives. En cas d'allergie ou de
 > maladie, elles ne remplacent ni la lecture des étiquettes ni l'avis d'un professionnel de santé.
 
+![Analyse d'une photo d'œufs avec une allergie aux œufs dans le profil](docs/images/analyse.png)
+
 ## Fonctionnalités
 
-- Détection de plusieurs aliments sur une image, parmi 20 classes
+- Détection de plusieurs aliments sur une image, parmi 43 aliments
 - Calories, protéines, glucides, lipides et sodium
 - Alertes : allergies (saisies en français ou en anglais), diabète, hypertension, repas trop calorique
 - Suivi du jour : objectif, calories consommées et calories restantes
@@ -63,6 +67,7 @@ En production, définir aussi `SECRET_KEY`.
 
 - Chaque aliment détecté compte pour 100 g : la taille des portions n'est pas estimée.
 - Le modèle YOLO utilisé est celui fourni avec le dataset Kaggle.
+- La détection se trompe parfois : sur une photo de bacon, le modèle a reconnu un champignon.
 - Un allergène absent de l'image ou non détecté ne peut pas déclencher d'alerte.
 - Les images envoyées sont accessibles à toute personne qui connaît leur adresse.
 

@@ -10,10 +10,13 @@ from app.health import aliments_interdits, generate_alerts
 from app.models import Scan, User
 from app.nutrition import get_nutrition_data
 
+# Classes du modèle YOLO téléchargé par app/detector.py
 CLASSES_YOLO = [
-    'bacon', 'banana', 'bread', 'broccoli', 'butter', 'carrots', 'cheese', 'chicken', 'cucumber',
-    'eggs', 'fish', 'lettuce', 'milk', 'onions', 'peppers', 'potatoes', 'sausages', 'spinach',
-    'tomato', 'yogurt',
+    'apple', 'avocado', 'banana', 'rice', 'thon', 'bread', 'broccoli', 'tomato_sauce', 'butter',
+    'cabbage', 'carrot', 'chicken', 'chilli', 'coriander', 'cucumber', 'egg', 'eggplant', 'fish',
+    'garlic', 'ginger', 'honey', 'lemon', 'lettuce', 'meat', 'milk', 'mint', 'mushroom', 'onion',
+    'orange', 'peas', 'pepper', 'pineapple', 'potato', 'cheese', 'shrimp', 'mayonnaise', 'tomato',
+    'zucchini', 'vegetable_oil', 'chocolate', 'strawberry', 'yogurt', 'pasta',
 ]
 
 
