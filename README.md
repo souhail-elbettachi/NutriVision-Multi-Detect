@@ -45,7 +45,8 @@ Puis ouvrir http://127.0.0.1:5000. À la première analyse, le modèle est tél�
 Kaggle [food-ingred-dataset](https://www.kaggle.com/datasets/noalianore/food-ingred-dataset).
 Pour utiliser un autre modèle, indiquer son chemin dans `MODEL_PATH`.
 
-En production, définir aussi `SECRET_KEY`.
+En production, définir aussi `SECRET_KEY` ; sinon une clé aléatoire est créée à chaque démarrage et
+les utilisateurs doivent se reconnecter.
 
 ## Organisation
 

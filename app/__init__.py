@@ -4,6 +4,7 @@ from flask_login import LoginManager
 from flask_migrate import Migrate
 from flask_wtf import CSRFProtect
 import os
+import secrets
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -13,7 +14,8 @@ csrf = CSRFProtect()
 def create_app(config=None):
     app = Flask(__name__)
 
-    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-fallback-key')
+    # Sans SECRET_KEY, une clé aléatoire est créée : les sessions se ferment à chaque redémarrage.
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
         'DATABASE_URL', 'sqlite:///nutrivision.db'
     )
